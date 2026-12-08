@@ -7,7 +7,7 @@ def is_year_leap(year):
         return False
     else:
         return True 
-def days_in_month(year, month):
+def days_in_months(year, month):
     if year < 1583 or month < 1 or month>12:
         return None
     days = [31, 28, 31, 30, 31, 30, 31,  31, 30, 31, 30, 31]
@@ -17,13 +17,13 @@ def days_in_month(year, month):
     return res
 
 def day_of_year (year, month, day):
-    day = 0
+    days = 0
     for m in range(1, month):
-        md = days_in_month(year, m)
+        md = days_in_months(year, m)
         if md is None:
             return None
-        day += md
-    md = days_in_month(year, month)
+        days += md
+    md = days_in_months(year, month)
     if day >= 1 and day <= md:
         return days + day
     else:
